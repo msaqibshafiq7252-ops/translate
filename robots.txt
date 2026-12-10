@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://translator-ten-psi.vercel.app/sitemap.xml

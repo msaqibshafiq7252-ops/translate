@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Translator 100+ Languages | Text, Voice & Document</title>
+  <meta name="description"
+    content="Translate into English online for free. translate text, voice, and supported documents between English and 100+ languages with our online translator.">
+  <meta name="theme-color" content="#1a73e8">
+  <meta property="og:title" content="Translate into English Online | Free Text Translator">
+  <meta property="og:description"
+    content="Translate into English online for free, or translate text, voice, and supported documents between English and 100+ languages.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Global Text and Document Translators">
+  <meta property="og:url" content="https://translator-ten-psi.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Translate into English Online | Free Text Translator">
+  <meta name="twitter:description"
+    content="Translate into English online for free, or translate text and supported documents between English and 100+ languages.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Global Text and Document Translators">
+  <!-- google adsense account -->
+  <meta name="keywords"
+    content="translate, translations, translation, translator, machine translation, online translation">
+  <meta name="google-adsense-account" content="ca-pub-8344148336403978">
+  <!-- Add the official AdSense script here only after an AdSense account provides a real publisher ID. -->
+  <link rel="canonical" href="https://translator-ten-psi.vercel.app/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Translate into English Online - Global Translator",
+    "alternateName": "Free English Text Translator",
+    "url": "https://translator-ten-psi.vercel.app/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Translate text, spoken voice and supported documents into English or between more than 100 languages.",
+    "featureList": "Text and voice translation, PDF, DOCX, ODT, XLSX, PPTX, ODP, ODS and EPUB text translation, image OCR",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Global Translator home">
+      <img class="logo" src="favicon.png" alt="Global Translator logo">
+      <span>Global Text and Document Translators</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Global translator for text and documents</h1>
+      <p>Use a free online translator for text, voice, and supported documents in English and 100+ other languages.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Translation type">
+      <button class="tab active" id="textTab" type="button" role="tab" aria-selected="true">Text translation</button>
+      <button class="tab" id="fileTab" type="button" role="tab" aria-selected="false">File translation</button>
+    </div>
+
+    <section class="workspace" id="translator-tool" aria-label="Translation workspace">
+      <div id="textView">
+        <div class="language-bar">
+          <select id="fromLang" aria-label="Translate from"></select>
+          <button class="swap" id="swapBtn" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+          <select id="toLang" aria-label="Translate to"></select>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <textarea id="sourceText" maxlength="5000" aria-label="Text to translate"
+              placeholder="Enter text"></textarea>
+            <button class="icon-btn voice-mic mic-btn" id="micBtn" type="button" title="Speak" aria-label="Speak text">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15.2a3.2 3.2 0 0 0 3.2-3.2V6.3a3.2 3.2 0 1 0-6.4 0V12a3.2 3.2 0 0 0 3.2 3.2Z" />
+                <path
+                  d="M18.1 11.2a1 1 0 0 0-2 0 4.1 4.1 0 0 1-8.2 0 1 1 0 0 0-2 0 6.1 6.1 0 0 0 5.1 6v2.1H8.8a1 1 0 1 0 0 2h6.4a1 1 0 1 0 0-2H13v-2.1a6.1 6.1 0 0 0 5.1-6Z" />
+              </svg>
+            </button>
+            <div class="panel-footer">
+              <div class="footer-actions">
+                <button class="icon-btn" id="clearBtn" type="button" title="Clear" aria-label="Clear text">⌫</button>
+              </div>
+              <span class="char-count" id="charCount">0 / 5000</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="output placeholder" id="resultText" aria-live="polite">Translation</div>
+            <div class="panel-footer">
+              <span></span>
+              <div class="footer-actions">
+                <button class="icon-btn" id="copyBtn" type="button" title="Copy translation"
+                  aria-label="Copy translation">⧉</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="translate-btn" id="translateBtn" type="button">Translate</button>
+      </div>
+
+      <div class="file-view" id="fileView">
+        <label class="upload" for="fileInput">
+          <div>
+            <div class="upload-icon" aria-hidden="true">⬆</div>
+            <h3 id="uploadTitle">Upload a document</h3>
+            <p>PDF, DOCX, ODT, TXT, RTF, HTML, CSV, XLSX, PPTX, ODP, ODS, EPUB, images and text files · max 15 MB</p>
+          </div>
+        </label>
+        <input id="fileInput" type="file"
+          accept=".txt,.pdf,.docx,.odt,.rtf,.html,.htm,.csv,.tsv,.xlsx,.xls,.pptx,.odp,.ods,.epub,.json,.md,.xml,.svg,.log,.yaml,.yml,.ini,.srt,.vtt,.png,.jpg,.jpeg,.webp,.gif,.bmp"
+          hidden>
+        <div class="file-controls">
+          <select id="fileLang" aria-label="Translate file to"></select>
+          <button class="secondary-btn primary" id="translateFileBtn" type="button" disabled>Translate file</button>
+          <select id="downloadFormat" aria-label="Download format">
+            <option value="txt">Download TXT</option>
+            <option value="html">Download HTML</option>
+            <option value="pdf">Download PDF</option>
+          </select>
+          <button class="secondary-btn" id="downloadBtn" type="button" disabled>Download</button>
+          <span class="file-status" id="fileStatus">No file selected</span>
+        </div>
+        <pre class="file-preview" id="filePreview" hidden></pre>
+      </div>
+    </section>
+
+    <div id="ad-space" aria-label="Advertisement"></div>
+
+    <section class="features" aria-label="Translator features">
+      <article class="feature"><b>100+ languages</b><span>Use Global Text and Document Translators for text, voice and
+          document translation worldwide.</span></article>
+      <article class="feature"><b>Document support</b><span>Extract text from common documents, spreadsheets,
+          presentations, ebooks and images, then download the translation.</span></article>
+      <article class="feature"><b>Responsive & private</b><span>Works on mobile and desktop. File text is processed in
+          your browser and translation request.</span></article>
+    </section>
+
+    <section class="info-section" aria-labelledby="english-translation">
+      <h2 id="english-translation">Translate text into English</h2>
+      <p>Need to translate into English? Choose the language of your text, select English as the destination, and press
+        Translate to get an online English translation. You can also translate English into another supported language,
+        or use the file translation option for supported documents.</p>
+      <h3>How do I translate something into English?</h3>
+      <p>Enter or paste your text, choose its original language, and set the destination language to English. For voice
+        input, use the microphone button where your browser supports speech recognition.</p>
+    </section>
+
+    <section class="info-section" aria-labelledby="how-it-works">
+      <h2 id="how-it-works">A simple way to translate text and documents</h2>
+      <p>Choose the language you are translating from and the language you need. Type or dictate text, then select
+        Translate to see the result. For a document, choose File translation, upload a supported file, and download the
+        translated text in your preferred format.</p>
+      <h3>Supported file types and limits</h3>
+      <p>The translator can extract text from PDF, DOCX, ODT, XLS/XLSX, PPTX/ODP, EPUB, TXT, RTF, HTML, CSV, JSON,
+        Markdown, common text formats, and PNG, JPG, WEBP, GIF, or BMP images. Files are limited to 15 MB. Old binary
+        Office files (DOC/PPT), password-protected files, and unsupported or scanned documents may not be readable.
+        Complex layouts, tables, handwriting, or embedded graphics may not be preserved. Downloads contain translated
+        text rather than the original document's full formatting.</p>
+      <h3>Translation quality and privacy</h3>
+      <p>Translations are generated by third-party translation services and may contain errors. Review important or
+        professional translations before relying on them. Extracted text is sent to the selected translation service to
+        produce a result; do not upload confidential or sensitive material.</p>
+    </section>
+
+    <section class="info-section guide-library" id="guides" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">Translation guides and practical tips</h2>
+      <p>Get more from text and document translation with these step-by-step guides. They explain file preparation,
+        language-specific details, and how to review machine-generated results. Translation quality and supported
+        language pairs vary, so check important content before using it.</p>
+      <h3>Document and translation guides</h3>
+      <div class="guide-grid">
+        <article class="guide-card"><h4><a href="how-to-translate-pdf-to-english.html">How to translate a PDF to English</a></h4><p>Check whether a PDF contains selectable text, handle scanned pages with OCR, and review page order before relying on the result.</p></article>
+        <article class="guide-card"><h4><a href="how-to-translate-word-documents.html">How to translate a Word document</a></h4><p>Prepare DOCX files, watch for tables and headers, and understand why translated text may not retain the original layout.</p></article>
+        <article class="guide-card"><h4><a href="how-to-translate-excel-spreadsheets.html">How to translate an Excel spreadsheet</a></h4><p>Protect formulas and identifiers while checking headings, dates, units, and meaning across spreadsheet cells.</p></article>
+        <article class="guide-card"><h4><a href="how-to-translate-text-from-images.html">How to translate text from an image</a></h4><p>Improve OCR results by choosing a clear image, keeping text upright, and checking names, numbers, and punctuation.</p></article>
+        <article class="guide-card"><h4><a href="machine-translation-proofreading-checklist.html">Machine translation proofreading checklist</a></h4><p>A practical review process for meaning, names, tone, formatting, and high-stakes content after translation.</p></article>
+        <article class="guide-card"><h4><a href="privacy-when-translating-files.html">Privacy when translating files online</a></h4><p>Understand what happens when extracted text is sent to a translation provider and how to handle sensitive documents.</p></article>
+      </div>
+      <h3>Language guides: translation into English</h3>
+      <div class="guide-grid">
+        <article class="guide-card"><h4><a href="urdu-to-english-translation.html">Urdu to English translation</a></h4><p>Tips for Urdu script, right-to-left text, honorifics, and context when reviewing an English translation.</p></article>
+        <article class="guide-card"><h4><a href="arabic-to-english-translation.html">Arabic to English translation</a></h4><p>Consider dialect, omitted vowels, names, and right-to-left document layout when translating Arabic.</p></article>
+        <article class="guide-card"><h4><a href="hindi-to-english-translation.html">Hindi to English translation</a></h4><p>Review Hindi honorifics, gender, implied subjects, and phrases whose meaning depends on context.</p></article>
+        <article class="guide-card"><h4><a href="spanish-to-english-translation.html">Spanish to English translation</a></h4><p>Check regional vocabulary, verb forms, pronouns, and punctuation when translating Spanish text.</p></article>
+        <article class="guide-card"><h4><a href="french-to-english-translation.html">French to English translation</a></h4><p>Review formal and informal address, agreement, idioms, and words that change meaning by context.</p></article>
+        <article class="guide-card"><h4><a href="chinese-to-english-translation.html">Chinese to English translation</a></h4><p>Choose the right script, preserve names and numbers, and review meaning that depends on context or segmentation.</p></article>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="site-footer">
+    <span>© 2026 Global Text and Document Translators</span>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+</body>
+
+</html>
